@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4>⚠️ 确认删除</h4>
+            </div>
+            <div class="card-body text-center py-5">
+                <p class="fs-5">你确定要删除学生 <strong>{{ object.name }} ({{ object.student_id }})</strong> 吗？</p>
+                <p class="text-muted">此操作不可恢复，相关的成绩记录也会一并删除！</p>
+                
+                <form method="post" class="mt-4">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger px-4 me-3">确认删除</button>
+                    <a href="{% url 'core:student_list' %}" class="btn btn-secondary px-4">取消</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

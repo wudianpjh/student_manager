@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>账号注册 | 学生管理</title>
+  <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/drop_login.css' %}">
+  <style>
+      /* 注册框字段比登录多，稍微撑高一点水滴的尺寸 */
+      .container .drop {
+          height: 520px;
+      }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="drop">
+      <div class="content">
+        <h2>账号注册</h2>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          {% for field in form %}
+              {% if field.name == 'captcha' %}
+                  <div class="inputBox captcha-box">
+                     {{ field }}
+                  </div>
+              {% else %}
+                  <div class="inputBox">
+                    {{ field }}
+                  </div>
+              {% endif %}
+
+              {% if field.errors %}
+                 <div style="color: #ff0f5b; font-size: 0.7em; margin-top: -10px;">{{ field.errors.0 }}</div>
+              {% endif %}
+          {% endfor %}
+
+          <div class="submitBox" style="background-color: #01b4ff; margin-top: 5px;">
+            <input type="submit" value="注册">
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <a href="{% url 'home' %}" class="btns">返回首页</a>
+    <a href="{% url 'accounts:login' %}" class="btns signup" style="background-color: #ff0f5b; box-shadow: inset 10px 10px 10px rgba(255, 15, 91, .05), 15px 25px 10px rgba(255, 15, 91, .1), 15px 20px 20px rgba(255, 15, 91, .1), inset -10px -10px 15px rgba(255, 255, 255, 0.5);">去登录</a>
+  </div>
+
+  <script>
+    // 动态提取并设置 Placeholder
+    {% for field in form %}
+        {% if field.name != 'captcha' %}
+            var inputField = document.getElementById('{{ field.id_for_label }}');
+            if (inputField) {
+                inputField.placeholder = "{{ field.label }}";
+            }
+        {% endif %}
+    {% endfor %}
+
+    // 给验证码输入框单独设置 Placeholder
+    let captchaInput = document.querySelector('input[name="captcha_1"]');
+    if (captchaInput) {
+        captchaInput.placeholder = "验证码";
+    }
+
+    // 验证码图片点击刷新功能（专业 Fetch 版）
+    document.querySelectorAll('img.captcha').forEach(function(img) {
+        img.title = '看不清？点击刷新验证码';
+        img.style.cursor = 'pointer';
+        img.onclick = function() {
+            // 向 Django 后端的刷新接口请求全新的验证码
+            fetch('/captcha/refresh/', {
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                // 1. 更新图片的地址为全新的验证码图片
+                this.src = data.image_url;
+                // 2. 更新隐藏输入框里的密钥（这是后端校验是否正确的关键！）
+                document.getElementById('id_captcha_0').value = data.key;
+            })
+            .catch(error => console.error('刷新验证码失败:', error));
+        };
+    });
+  </script>
+</body>
+</html>

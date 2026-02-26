@@ -1,0 +1,176 @@
+/* ==========================================================================
+   大师级全屏沉浸式设计 - 2026 最新流体玻璃态
+   ========================================================================== */
+
+/* 消除滚动条并强制全屏高度 */
+.hero-section {
+    position: relative;
+    width: 100%;
+    /* 减去顶部导航栏大约 56px 的高度，实现完美的一屏展示 */
+    height: calc(100vh - 56px);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0f172a;
+}
+
+/* 背景图层（使用你的原图并优化融合） */
+.hero-bg {
+    position: absolute;
+    inset: -20px; /* 稍微放大一点防止边缘穿帮 */
+    background-image: url("../img/huicai.png");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.55; /* 降低透明度，让主体内容浮现 */
+    z-index: 1;
+}
+
+/* 动态流光背景（模仿 Apple 官网的氛围灯效） */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: 2;
+    animation: floatOrb 12s infinite alternate ease-in-out;
+}
+.orb-1 { width: 450px; height: 450px; background: rgba(99, 102, 241, 0.45); top: -100px; left: -100px; }
+.orb-2 { width: 550px; height: 550px; background: rgba(236, 72, 153, 0.35); bottom: -150px; right: -100px; animation-delay: -4s; }
+.orb-3 { width: 350px; height: 350px; background: rgba(14, 165, 233, 0.4); top: 40%; left: 50%; transform: translate(-50%, -50%); animation-delay: -8s; }
+
+@keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 60px) scale(1.15); }
+}
+
+/* 核心容器区 */
+.hero-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 860px;
+    padding: 0 20px;
+    perspective: 1200px; /* 开启 3D 景深 */
+}
+
+/* 终极亚克力玻璃卡片 */
+.glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.25); /* 顶部高光切边 */
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-radius: 36px;
+    padding: 70px 50px;
+    /* 组合阴影：弥散黑影 + 内发光白边 */
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    text-align: center;
+    color: #ffffff;
+
+    /* 史诗级进场动画 */
+    animation: cardEntrance 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(60px) rotateX(15deg);
+}
+
+@keyframes cardEntrance {
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+/* 顶部现代徽标 */
+.badge-modern {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* 标题排版 */
+.title {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    letter-spacing: -1.5px;
+    text-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* 渐变文字特效（硅谷最爱） */
+.text-gradient {
+    background: linear-gradient(135deg, #60a5fa, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: #cbd5e1;
+    margin-bottom: 45px;
+    line-height: 1.7;
+    font-weight: 400;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* 按钮组 */
+.action-group {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.btn-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-modern i {
+    font-size: 1.3rem;
+}
+
+.btn-primary-modern {
+    background: linear-gradient(135deg, #4f46e5, #ec4899);
+    color: white;
+    box-shadow: 0 15px 35px rgba(236, 72, 153, 0.35);
+    border: none;
+}
+
+.btn-primary-modern:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 25px 45px rgba(236, 72, 153, 0.5);
+    color: white;
+}
+
+.btn-outline-modern {
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+.btn-outline-modern:hover {
+    background: rgba(255, 255, 255, 1);
+    border-color: white;
+    transform: translateY(-5px);
+    color: #0f172a;
+    box-shadow: 0 15px 35px rgba(255, 255, 255, 0.2);
+}

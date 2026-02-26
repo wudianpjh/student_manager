@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}首页 | 学生信息管理系统{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block layout %}
+<section class="hero-section">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+        <div class="glass-card">
+            <div class="badge-modern">
+                <i class="bi bi-mortarboard-fill text-warning"></i> 寒假实训项目 · Django + MySQL
+            </div>
+
+            <h1 class="title">校园<br><span class="text-gradient">学生信息管理系统</span></h1>
+
+            <p class="subtitle">学生档案增删改查与课程成绩<br>角色权限隔离</p>
+
+            <div class="action-group">
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'accounts:login' %}" class="btn-modern btn-primary-modern">
+                        <i class="bi bi-person-check-fill"></i> 系统登录
+                    </a>
+                    <a href="{% url 'accounts:register' %}" class="btn-modern btn-outline-modern">
+                        <i class="bi bi-person-plus"></i> 学生注册
+                    </a>
+                {% elif user.is_staff %}
+                    <a href="{% url 'core:student_list' %}" class="btn-modern btn-primary-modern">
+                        <i class="bi bi-database-fill-gear"></i> 管理中心
+                    </a>
+                    <a href="/admin/" class="btn-modern btn-outline-modern" target="_blank">
+                        <i class="bi bi-shield-lock-fill"></i> 后台数据库
+                    </a>
+                {% else %}
+                    <a href="{% url 'core:my_grades' %}" class="btn-modern btn-primary-modern">
+                        <i class="bi bi-journal-text"></i> 我的成绩单
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
